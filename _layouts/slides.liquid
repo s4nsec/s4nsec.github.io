@@ -25,8 +25,8 @@
             </h1>
             {{ content }}
             <p>
-              <a href="{{ page.resume_pdf | prepend: '/assets/pdf/' | relative_url }}" download="Sanan_Hasanov_Resume.pdf">
-                <i class="fa-solid fa-file-pdf"></i> Download resume
+              <a href="{{ page.resume_pdf | prepend: '/assets/pdf/' | relative_url }}" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-file-pdf"></i> View resume
               </a>
             </p>
             <div class="social">
@@ -132,11 +132,11 @@
     </main>
 
     <nav class="slides-controls" aria-label="Slides">
-      <button type="button" id="slide-prev" aria-label="Previous slide"><i class="fa-solid fa-arrow-left"></i></button>
+      <button type="button" id="slide-prev" aria-label="Previous slide"><i class="fa-solid fa-arrow-up"></i></button>
       {% for slide in page.slides %}
         <a class="slide-dot" href="#{{ slide }}" data-slide="{{ slide }}" aria-label="{{ slide }}"></a>
       {% endfor %}
-      <button type="button" id="slide-next" aria-label="Next slide"><i class="fa-solid fa-arrow-right"></i></button>
+      <button type="button" id="slide-next" aria-label="Next slide"><i class="fa-solid fa-arrow-down"></i></button>
     </nav>
 
     {% include scripts.liquid %}

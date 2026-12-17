@@ -14,12 +14,11 @@ body.slides-page {
 }
 
 .slides {
-  display: flex;
   flex: 1;
   min-height: 0;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x mandatory;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
   scroll-behavior: smooth;
   scrollbar-width: none;
 
@@ -30,9 +29,7 @@ body.slides-page {
 
 .slide {
   display: flex;
-  flex: 0 0 100%;
-  min-width: 0;
-  overflow-y: auto;
+  min-height: 100%;
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
@@ -64,19 +61,6 @@ body.slides-page {
   .publications {
     margin-top: 0;
   }
-}
-
-.slides-ready .slide-inner {
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity 0.4s ease,
-    transform 0.4s ease;
-}
-
-.slides-ready .active .slide-inner {
-  opacity: 1;
-  transform: none;
 }
 
 .slide-about {
@@ -154,6 +138,20 @@ body.slides-page {
   color: var(--global-theme-color) !important;
 }
 
+@media (min-width: 1080px) {
+  .slides-controls {
+    position: fixed;
+    top: 50%;
+    right: 1rem;
+    flex-direction: column;
+    transform: translateY(-50%);
+  }
+
+  .slide-dot {
+    padding: 7px 10px;
+  }
+}
+
 @media (max-width: 767px) {
   .slide-about {
     grid-template-columns: 1fr;
@@ -174,10 +172,5 @@ body.slides-page {
 @media (prefers-reduced-motion: reduce) {
   .slides {
     scroll-behavior: auto;
-  }
-
-  .slides-ready .slide-inner {
-    transform: none;
-    transition: none;
   }
 }

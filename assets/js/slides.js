@@ -10,7 +10,6 @@ let current = 0;
 function setActive(index) {
   current = index;
   const id = slides[index].id;
-  slides.forEach((slide, i) => slide.classList.toggle("active", i === index));
   links.forEach((link) => {
     if (link.dataset.slide === id) link.setAttribute("aria-current", "true");
     else link.removeAttribute("aria-current");
@@ -20,7 +19,7 @@ function setActive(index) {
 }
 
 function goTo(index) {
-  if (slides[index]) track.scrollTo({ left: slides[index].offsetLeft - track.offsetLeft });
+  if (slides[index]) track.scrollTo({ top: slides[index].offsetTop - track.offsetTop });
 }
 
 prev.addEventListener("click", () => goTo(current - 1));
@@ -29,9 +28,16 @@ next.addEventListener("click", () => goTo(current + 1));
 document.addEventListener("keydown", (event) => {
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   if (event.target.closest("input, textarea, ninja-keys")) return;
-  if (event.key === "ArrowLeft") goTo(current - 1);
-  else if (event.key === "ArrowRight") goTo(current + 1);
-  else return;
+  // On small screens a slide can be taller than the view: scroll through it before moving on
+  const view = track.getBoundingClientRect();
+  const slide = slides[current].getBoundingClientRect();
+  if (event.key === "ArrowUp") {
+    if (slide.top < view.top - 1) track.scrollBy({ top: -100 });
+    else goTo(current - 1);
+  } else if (event.key === "ArrowDown") {
+    if (slide.bottom > view.bottom + 1) track.scrollBy({ top: 100 });
+    else goTo(current + 1);
+  } else return;
   event.preventDefault();
 });
 
@@ -46,8 +52,11 @@ const observer = new IntersectionObserver(
       history.replaceState(null, "", `#${entry.target.id}`);
     });
   },
-  { root: track, threshold: 0.6 }
+  { root: track, rootMargin: "-50% 0px" } // the slide crossing the middle of the view
 );
 
-track.classList.add("slides-ready");
+// Start on the linked slide, so a reload does not reset the hash to the first one
+const linked = slides.find((slide) => `#${slide.id}` === location.hash);
+if (linked) track.scrollTo({ top: linked.offsetTop - track.offsetTop, behavior: "instant" });
+
 slides.forEach((slide) => observer.observe(slide));
